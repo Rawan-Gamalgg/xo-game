@@ -19,3 +19,9 @@ function handleClick(e) {
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   statusEl.textContent = 'Turn: ' + currentPlayer;
 }
+function checkWinner() {
+  for (const [a, b, c] of wins) {
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) return [a, b, c];
+  }
+  return null;
+}
