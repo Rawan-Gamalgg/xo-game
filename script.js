@@ -1,4 +1,4 @@
-const cells = document.querySelectorAll('.cell');
+[const cells = document.querySelectorAll('.cell');
 let board = Array(9).fill('');
 let currentPlayer = 'X';
 let gameOver = false;
@@ -8,7 +8,13 @@ const wins = [
     [0, 3, 6], [1, 4, 7], [2, 5, 8],
     [0, 4, 8], [2, 4, 6]
 ];
+const scores = { X: 0, O: 0, draw: 0 };
 
+function updateScores() {
+    document.getElementById('scoreX').textContent = scores.X;
+    document.getElementById('scoreO').textContent = scores.O;
+    document.getElementById('scoreDraw').textContent = scores.draw;
+}
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 function handleClick(e) {
     const i = e.target.dataset.index;
@@ -20,14 +26,18 @@ function handleClick(e) {
     if (line) {
         gameOver = true;
         statusEl.textContent = currentPlayer + ' wins!';
-            line.forEach(i => cells[i].classList.add('win'));
+        line.forEach(i => cells[i].classList.add('win'));
+        scores[currentPlayer]++;
+        updateScores();
         return;
     }
-      if (!board.includes('')) {
-    gameOver = true;
-    statusEl.textContent = "It's a draw!";
-    return;
-  }
+    if (!board.includes('')) {
+        gameOver = true;
+        statusEl.textContent = "It's a draw!";
+        scores.draw++;
+        updateScores(); 
+        return;
+    }
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
     statusEl.textContent = 'Turn: ' + currentPlayer;
 }
@@ -36,4 +46,4 @@ function checkWinner() {
         if (board[a] && board[a] === board[b] && board[a] === board[c]) return [a, b, c];
     }
     return null;
-}
+}]
