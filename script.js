@@ -35,7 +35,7 @@ function handleClick(e) {
         gameOver = true;
         statusEl.textContent = "It's a draw!";
         scores.draw++;
-        updateScores(); 
+        updateScores();
         return;
     }
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
@@ -47,3 +47,17 @@ function checkWinner() {
     }
     return null;
 }
+function restartGame() {
+    board = Array(9).fill('');
+    gameOver = false;
+    currentPlayer = 'X';
+    cells.forEach(c => { c.textContent = ''; c.classList.remove('x', 'o', 'win'); });
+    statusEl.textContent = 'Turn: X';
+}
+
+document.getElementById('restart').addEventListener('click', restartGame);
+document.getElementById('reset').addEventListener('click', () => {
+    scores.X = 0; scores.O = 0; scores.draw = 0;
+    updateScores();
+    restartGame();
+});
