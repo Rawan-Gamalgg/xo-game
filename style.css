@@ -58,3 +58,4 @@ button:hover {
   .cell { font-size: 36px; }
 }
 .cell.win { background: #bbf7d0; }
+.scoreboard { display: flex; justify-content: center; gap: 20px; font-weight: bold; }
