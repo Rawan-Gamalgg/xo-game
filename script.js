@@ -1,4 +1,4 @@
-[const cells = document.querySelectorAll('.cell');
+const cells = document.querySelectorAll('.cell');
 let board = Array(9).fill('');
 let currentPlayer = 'X';
 let gameOver = false;
@@ -46,4 +46,4 @@ function checkWinner() {
         if (board[a] && board[a] === board[b] && board[a] === board[c]) return [a, b, c];
     }
     return null;
-}]
+}
